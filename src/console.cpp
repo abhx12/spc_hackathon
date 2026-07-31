@@ -6,8 +6,16 @@ void console::console_logic(){
     std::cout<<"$ ./chronicle\n";
     while(1){
         std::cout<<"ironhold> ";
-        std::cin>>x;
+        if (!std::getline(std::cin, x)) {
+            break;
+        }
+
+        if (x.empty()) {
+            continue;
+        }
+
         obj.get_input(x);
+
         if(x[0]=='.'){
             if(x==".help"){
                 std::cout<<".quit       Shut down the world engine\n.help       Show this message\n.version    Show engine version\n.status     Show world status\n";
@@ -29,7 +37,15 @@ void console::console_logic(){
             }
         }
         else{
-            std::cout<<"[World command queued: "+x+" ]\n";
+            Command cmd;
+            std::string error_msg;
+            bool success = cmd_handler.parse(x, cmd, error_msg);
+
+            if (success) {
+                cmd_handler.execute(cmd, world);
+            } else {
+                std::cout << error_msg << "\n";
+            }
         }
     }
 }
