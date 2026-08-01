@@ -8,7 +8,7 @@
 #   are strongly recommended. Returns MetaResult::SUCCESS.
 # ─────────────────────────────────────────────────────────────────
 source "$(dirname "$0")/../helpers.sh"
-BINARY="${1:-../../chronicle}"
+BINARY="${1:-./chronicle}"
 NAME="M1/02 — .help lists commands"
 OK=true
 
