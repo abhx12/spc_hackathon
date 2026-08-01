@@ -35,7 +35,7 @@ bool CommandHandler::parse(std::string input, Command& out_cmd, std::string& err
 
         std::string id_str = tokens[2];
         for (int i = 0; i < id_str.length(); i++) {
-            if (id_str[i] < '0' || id_str[i] > '9') {
+            if (id_str[i] <= '0' || id_str[i] > '9') {
                 error_msg = "Error: ID must be positive.";
                 return false;
             }
@@ -56,7 +56,13 @@ bool CommandHandler::parse(std::string input, Command& out_cmd, std::string& err
             error_msg = "Error: email too long (max 255 chars).";
             return false;
         }
-
+        for(int dis:distinct){
+            if(dis==id){
+                error_msg="Error:Not a distinct id";
+                return false;
+            }
+        }
+        distinct.insert(id);
         out_cmd.type = "SPAWN";
         out_cmd.player_id = id;
         out_cmd.username = tokens[3];
